@@ -1,4 +1,3 @@
-
 name: Build HaftKhan APK
 
 on:
@@ -24,10 +23,17 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - uses: android-actions/setup-android@v3
+      - name: Setup Android SDK
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+            "platform-tools" \
+            "platforms;android-35" \
+            "build-tools;35.0.0"
 
       - name: Extract project
-        run: unzip haftkhan-android.zip
+        run: unzip -o haftkhan-android.zip
 
       - name: Build APK
         run: |
